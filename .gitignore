@@ -1,0 +1,11 @@
+# Ignorar todas las carpetas de la raíz
+fonts/*
+/*
+
+# Excepto plugins/tienda-sofi
+!/plugins/
+/plugins/*
+!/plugins/tienda-sofi/
+
+# Excepto .gitignore
+!.gitignore

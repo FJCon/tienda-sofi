@@ -1,0 +1,104 @@
+/* Bloque tienda-sofi/products-layout: grilla 2x2 de categorías destacadas. */
+.ts-products-layout {
+	--ts-pl-gap: 35px;
+	--ts-pl-height: 280px;
+	--ts-pl-text: var(--theme-palette-color-3, #3f4245);
+	--ts-pl-overlay: var(--theme-palette-color-8, #ffffff);
+
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--ts-pl-gap);
+}
+
+.ts-products-layout__card {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	height: var(--ts-pl-height);
+	color: var(--ts-pl-text);
+	text-decoration: none;
+}
+
+.ts-products-layout__card:focus-visible {
+	outline: 2px solid var(--ts-pl-text);
+	outline-offset: 3px;
+}
+
+.ts-products-layout__media {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+}
+
+/* Velo blanco que aparece al pasar el mouse. */
+.ts-products-layout__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: var(--ts-pl-overlay);
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	pointer-events: none;
+}
+
+.ts-products-layout__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	transition: transform 0.4s ease;
+}
+
+.ts-products-layout__content {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 20px;
+	transition: padding-bottom 0.3s ease;
+}
+
+.ts-products-layout__count {
+	margin: 0 0 5px;
+	font-size: 13px;
+	line-height: 1.3;
+	color: var(--ts-pl-text);
+}
+
+.ts-products-layout__title {
+	margin: 0;
+	color: var(--ts-pl-text);
+}
+
+.ts-products-layout__card:is(:hover, :focus-visible) .ts-products-layout__img {
+	transform: scale(1.1);
+}
+
+.ts-products-layout__card:is(:hover, :focus-visible) .ts-products-layout__media::after {
+	opacity: 0.4;
+}
+
+.ts-products-layout__card:is(:hover, :focus-visible) .ts-products-layout__content {
+	padding-bottom: 40px;
+}
+
+@media (max-width: 999px) {
+	.ts-products-layout {
+		--ts-pl-gap: 20px;
+	}
+}
+
+@media (max-width: 689px) {
+	.ts-products-layout {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts-products-layout__img,
+	.ts-products-layout__media::after,
+	.ts-products-layout__content {
+		transition: none;
+	}
+}
